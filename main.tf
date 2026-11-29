@@ -20,6 +20,6 @@ resource "docker_container" "web" {
   env     = ["IMAGE=${docker_image.web.name}"]
   ports {
     internal = 80
-    external = 8080
+    external = 9090
   }
 }
