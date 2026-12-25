@@ -15,7 +15,7 @@ variable "alert_email" {
 
 data "aws_caller_identity" "current" {}
 
-resource "aws_budgets_budget" "monthly-budget" {
+resource "aws_budgets_budget" "monthly_budget" {
   name = "monthly-learning-budget"
   time_unit = "MONTHLY"
   budget_type = "COST"
@@ -29,6 +29,11 @@ resource "aws_budgets_budget" "monthly-budget" {
     notification_type = "ACTUAL"
     subscriber_email_addresses = [var.alert_email]
   }
+}
+
+moved {
+  from = aws_budgets_budget.monthly-budget
+  to = aws_budgets_budget.monthly_budget
 }
 
 output "logged_in_as" {
